@@ -1,0 +1,47 @@
+[project]
+name = "mixcom-business"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "ebileu",email = "anjogabriels2@hotmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12, <4.0"
+dependencies = [
+    "fastapi[standard] (>=0.124.4,<0.125.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.2"
+pytest-cov = "^7.0.0"
+taskipy = "^1.14.1"
+ruff = "^0.14.9"
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+preview = true
+
+[tool.ruff.format]
+preview = true
+
+[tool.pytest.ini_options]
+pythonpath = "."
+testpaths = ["tests"]
+
+[tool.taskipy.tasks]
+lint = 'ruff check'
+pre_format = 'ruff check --fix'
+format = 'ruff format'
+run = 'fastapi dev mixcom_business/app.py'
+pre_test = 'task lint'
+test = 'pytest -s -x --cov=mixcom_business -vv'
+
+[tool.coverage.run]
+source = ["mixcom_business"]
